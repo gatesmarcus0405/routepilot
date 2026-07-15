@@ -26,11 +26,11 @@ class _ScannerScreenState extends State<ScannerScreen> {
     try {
       final XFile? image = await _picker.pickImage(
         source: source,
-        imageQuality: 95,
+        imageQuality: 90,
         preferredCameraDevice: CameraDevice.rear,
       );
 
-      if (image == null || !mounted) return;
+      if (!mounted || image == null) return;
 
       setState(() {
         _selectedImage = image;
@@ -40,7 +40,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not load the image: $error'),
+          content: Text('Could not load image: $error'),
         ),
       );
     } finally {
@@ -76,12 +76,30 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     border: Border.all(
                       color: Theme.of(context).colorScheme.outlineVariant,
                     ),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   child: _selectedImage == null
-                      ? const _EmptyScannerView()
+                      ? const Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.document_scanner_outlined,
+                                size: 72,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'No route sheet selected',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
                       : ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(19),
                           child: Image.file(
                             File(_selectedImage!.path),
                             fit: BoxFit.contain,
@@ -94,7 +112,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 onPressed: _isLoading
                     ? null
                     : () => _pickImage(ImageSource.camera),
-                icon: const Icon(Icons.camera_alt),
+                icon: const Icon(Icons.camera_alt_outlined),
                 label: const Text('Take Photo'),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(double.infinity, 56),
@@ -121,42 +139,6 @@ class _ScannerScreenState extends State<ScannerScreen> {
               ],
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyScannerView extends StatelessWidget {
-  const _EmptyScannerView();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(30),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.document_scanner_outlined,
-              size: 72,
-            ),
-            SizedBox(height: 16),
-            Text(
-              'Add a route-sheet photo',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'Keep the entire page visible and avoid shadows or glare.',
-              textAlign: TextAlign.center,
-            ),
-          ],
         ),
       ),
     );

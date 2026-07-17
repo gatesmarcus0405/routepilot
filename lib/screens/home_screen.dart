@@ -6,18 +6,14 @@ class HomeScreen extends StatelessWidget {
 
   void _openScanner(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (context) => const ScannerScreen(),
-      ),
+      MaterialPageRoute<void>(builder: (context) => const ScannerScreen()),
     );
   }
 
   void _showComingSoon(BuildContext context, String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$feature is coming soon.'),
-      ),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('$feature is coming soon.')));
   }
 
   @override
@@ -69,8 +65,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     IconButton.filledTonal(
-                      onPressed: () =>
-                          _showComingSoon(context, 'Settings'),
+                      onPressed: () => _showComingSoon(context, 'Settings'),
                       icon: const Icon(Icons.settings_outlined),
                     ),
                   ],
@@ -79,19 +74,13 @@ class HomeScreen extends StatelessWidget {
             ),
 
             SliverPadding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               sliver: SliverToBoxAdapter(
                 child: Container(
                   padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [
-                        colors.primary,
-                        const Color(0xFF1D4ED8),
-                      ],
+                      colors: [colors.primary, const Color(0xFF1D4ED8)],
                     ),
                     borderRadius: BorderRadius.circular(24),
                   ),
@@ -133,9 +122,7 @@ class HomeScreen extends StatelessWidget {
                         icon: const Icon(Icons.camera_alt_outlined),
                         label: const Text(
                           'Scan Route Sheet',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],
@@ -149,10 +136,7 @@ class HomeScreen extends StatelessWidget {
               sliver: SliverToBoxAdapter(
                 child: Text(
                   'Quick actions',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
                 ),
               ),
             ),
@@ -175,22 +159,19 @@ class HomeScreen extends StatelessWidget {
                     icon: Icons.auto_awesome_outlined,
                     title: 'Optimize',
                     subtitle: 'Find the fastest order',
-                    onTap: () =>
-                        _showComingSoon(context, 'Route optimization'),
+                    onTap: () => _showComingSoon(context, 'Route optimization'),
                   ),
                   _ActionCard(
                     icon: Icons.navigation_outlined,
                     title: 'Navigate',
                     subtitle: 'Start turn-by-turn guidance',
-                    onTap: () =>
-                        _showComingSoon(context, 'Navigation'),
+                    onTap: () => _showComingSoon(context, 'Navigation'),
                   ),
                   _ActionCard(
                     icon: Icons.history_rounded,
                     title: 'History',
                     subtitle: 'View previous routes',
-                    onTap: () =>
-                        _showComingSoon(context, 'Route history'),
+                    onTap: () => _showComingSoon(context, 'Route history'),
                   ),
                 ],
               ),
@@ -204,9 +185,7 @@ class HomeScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: const Color(0xFFE2E8F0),
-                    ),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
                   child: const Row(
                     children: [
@@ -229,9 +208,7 @@ class HomeScreen extends StatelessWidget {
                             SizedBox(height: 4),
                             Text(
                               'Scan a route sheet to get started.',
-                              style: TextStyle(
-                                color: Color(0xFF64748B),
-                              ),
+                              style: TextStyle(color: Color(0xFF64748B)),
                             ),
                           ],
                         ),
@@ -275,9 +252,7 @@ class _ActionCard extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: const Color(0xFFE2E8F0),
-            ),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,10 +264,7 @@ class _ActionCard extends StatelessWidget {
                   color: colors.primaryContainer,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(
-                  icon,
-                  color: colors.primary,
-                ),
+                child: Icon(icon, color: colors.primary),
               ),
               const Spacer(),
               Text(
